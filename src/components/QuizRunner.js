@@ -1,3 +1,4 @@
+import { Trophy, ArrowRight } from 'lucide-react';
 import React, { useState } from 'react';
 
 function QuizRunner({ quiz, onFinish }) {
@@ -53,7 +54,7 @@ function QuizRunner({ quiz, onFinish }) {
 
     return (
       <div className="text-center py-5">
-        <span className="fs-1 mb-3 d-block">🏆</span>
+        <span className="fs-1 mb-3 d-block"><Trophy size={42} /></span>
         <h3 className="text-white mb-2">{quiz.title} Completed!</h3>
         <p className="text-secondary mb-4">{quiz.subject}</p>
         
@@ -94,7 +95,7 @@ function QuizRunner({ quiz, onFinish }) {
       </div>
 
       {/* Question Card */}
-      <div className="glass-panel p-4 mb-4">
+      <div key={currentQuestionIdx} className="glass-panel p-4 mb-4 question-panel">
         <span className="badge bg-info text-dark mb-3">{quiz.subject}</span>
         <h4 className="text-white mb-0" style={{ lineHeight: '1.4' }}>
           {currentQuestion.questionText}
@@ -123,7 +124,7 @@ function QuizRunner({ quiz, onFinish }) {
             className="btn btn-primary-custom px-5"
             onClick={handleNext}
           >
-            {currentQuestionIdx < quiz.questions.length - 1 ? 'Next Question ➜' : 'Finish Quiz ➜'}
+            {currentQuestionIdx < quiz.questions.length - 1 ? 'Next question' : 'Finish quiz'} <ArrowRight />
           </button>
         </div>
       )}

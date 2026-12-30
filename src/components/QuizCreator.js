@@ -1,3 +1,4 @@
+import { Plus, Check } from 'lucide-react';
 import React, { useState } from 'react';
 import axios from '../api';
 
@@ -178,7 +179,7 @@ function QuizCreator({ getAuthConfig, onQuizCreated }) {
             className="btn btn-outline-light px-4"
             onClick={addQuestion}
           >
-            ➕ Add Another Question
+            <Plus /> Add another question
           </button>
           
           <button 
@@ -186,7 +187,7 @@ function QuizCreator({ getAuthConfig, onQuizCreated }) {
             className="btn btn-primary-custom px-5"
             disabled={loading}
           >
-            {loading ? 'Creating...' : '✓ Publish Quiz'}
+            {loading ? 'Creating...' : <><Check /> Publish quiz</>}
           </button>
         </div>
       </form>

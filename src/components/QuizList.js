@@ -1,3 +1,4 @@
+import { Play, Trash2 } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
 import axios from '../api';
 import QuizRunner from './QuizRunner';
@@ -35,12 +36,12 @@ function QuizList({ getAuthConfig }) {
 
   if (activeQuiz) {
     return (
-      <QuizRunner 
-        quiz={activeQuiz} 
+      <QuizRunner
+        quiz={activeQuiz}
         onFinish={() => {
           setActiveQuiz(null);
           fetchQuizzes();
-        }} 
+        }}
       />
     );
   }
@@ -71,18 +72,18 @@ function QuizList({ getAuthConfig }) {
             </div>
 
             <div className="d-flex justify-content-between align-items-center mt-3 border-top pt-3 border-secondary border-opacity-25">
-              <button 
+              <button
                 className="btn btn-primary-custom btn-sm px-4"
                 onClick={() => setActiveQuiz(quiz)}
               >
-                🧠 Start Quiz
+                <Play /> Start quiz
               </button>
-              
-              <button 
+
+              <button
                 className="btn btn-sm btn-outline-danger"
                 onClick={(e) => deleteQuiz(quiz._id, e)}
               >
-                Delete
+                <Trash2 /> Delete
               </button>
             </div>
           </div>

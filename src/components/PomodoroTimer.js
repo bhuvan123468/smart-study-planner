@@ -1,3 +1,4 @@
+import { Timer, Coffee, VolumeX, CloudRain, Music2, Flame, Pause, Play, RotateCcw, SkipForward } from 'lucide-react';
 import React, { useState, useEffect, useRef } from 'react';
 
 function PomodoroTimer() {
@@ -69,15 +70,15 @@ function PomodoroTimer() {
       const nextStreak = streak + 1;
       setStreak(nextStreak);
       localStorage.setItem('study_streak', nextStreak);
-      alert('Great job! Work session completed. Time to take a break! 🔥');
-      
+      alert('Great job! Work session completed. Time to take a break!');
+
       // Toggle to break mode
       setIsWorkMode(false);
       setMinutes(5);
       setSeconds(0);
     } else {
       // Completed a break session
-      alert('Break is over! Time to focus. ⚡');
+      alert('Break is over! Time to focus.');
       setIsWorkMode(true);
       setMinutes(25);
       setSeconds(0);
@@ -168,7 +169,7 @@ function PomodoroTimer() {
 
   const startLofiSynthesis = () => {
     const ctx = getAudioContext();
-    
+
     // Function to play a soft periodic note
     const playLofiNote = () => {
       if (!ctx || ctx.state === 'suspended') return;
@@ -179,9 +180,9 @@ function PomodoroTimer() {
 
       // Warm triangle wave sounds like an analog synth
       osc.type = 'triangle';
-      
+
       // Random warm chord note from Pentatonic Scale (C3, E3, G3, A3, C4)
-      const pentatonic = [130.81, 164.81, 196.00, 220.00, 261.63]; 
+      const pentatonic = [130.81, 164.81, 196.00, 220.00, 261.63];
       const randomNote = pentatonic[Math.floor(Math.random() * pentatonic.length)];
       osc.frequency.value = randomNote;
 
@@ -233,24 +234,24 @@ function PomodoroTimer() {
     <div className="glass-panel p-4 text-center">
       {/* Mode Switches */}
       <div className="d-flex justify-content-center gap-2 mb-3">
-        <button 
+        <button
           className={`btn btn-sm px-3 rounded-pill fw-bold ${isWorkMode ? 'btn-success text-white' : 'btn-outline-secondary'}`}
           onClick={() => switchMode(true)}
           style={{ fontSize: '0.75rem' }}
         >
-          ⏱️ Work
+          <Timer /> Work
         </button>
-        <button 
+        <button
           className={`btn btn-sm px-3 rounded-pill fw-bold ${!isWorkMode ? 'btn-success text-white' : 'btn-outline-secondary'}`}
           onClick={() => switchMode(false)}
           style={{ fontSize: '0.75rem' }}
         >
-          ☕ Break
+          <Coffee /> Break
         </button>
       </div>
 
       {/* Timer Circle/Display */}
-      <div className="my-4">
+      <div className="clock-face" data-running={isActive} style={{ '--remaining': ((minutes * 60 + seconds) / (isWorkMode ? 1500 : 300)) * 360 + 'deg' }}>
         <h1 className="display-3 fw-bold text-dark m-0" style={{ letterSpacing: '-0.05em' }}>
           {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
         </h1>
@@ -261,27 +262,27 @@ function PomodoroTimer() {
 
       {/* Controls */}
       <div className="d-flex justify-content-center align-items-center gap-3 mb-4">
-        <button 
+        <button
           className="btn btn-primary-custom px-4"
           onClick={toggleTimer}
         >
-          {isActive ? 'Pause' : 'Start'}
+          {isActive ? <><Pause /> Pause</> : <><Play /> Start</>}
         </button>
-        <button 
+        <button
           className="btn btn-outline-secondary rounded-pill btn-sm px-3 fw-bold"
           onClick={resetTimer}
           style={{ fontSize: '0.75rem' }}
         >
-          Reset
+          <RotateCcw /> Reset
         </button>
-        {/* Secret Fast Forward for Quick Testing */}
-        <button 
-          className="btn btn-link text-secondary p-0 border-0 opacity-25"
+        {/* Shorten the current session */}
+        <button
+          className="btn btn-link text-secondary p-0 border-0 demo-finish"
           onClick={fastForward}
-          title="Demo Finish"
+          title="Skip to the last two seconds"
           style={{ fontSize: '10px', textDecoration: 'none' }}
         >
-          ⏩
+          <SkipForward /> Skip
         </button>
       </div>
 
@@ -296,28 +297,28 @@ function PomodoroTimer() {
             onClick={() => setAmbientSound('none')}
             style={{ fontSize: '0.7rem' }}
           >
-            🔇 Off
+            <VolumeX /> Off
           </button>
           <button
             className={`btn btn-sm py-1 px-2 rounded ${ambientSound === 'rain' ? 'bg-success bg-opacity-25 text-success fw-bold' : 'btn-light text-secondary'}`}
             onClick={() => setAmbientSound('rain')}
             style={{ fontSize: '0.7rem' }}
           >
-            🌧️ Rain
+            <CloudRain /> Rain
           </button>
           <button
             className={`btn btn-sm py-1 px-2 rounded ${ambientSound === 'lofi' ? 'bg-success bg-opacity-25 text-success fw-bold' : 'btn-light text-secondary'}`}
             onClick={() => setAmbientSound('lofi')}
             style={{ fontSize: '0.7rem' }}
           >
-            🎵 Lofi
+            <Music2 /> Lofi
           </button>
         </div>
       </div>
 
       {/* Study Streak Banner */}
       <div className="mt-3 bg-light rounded-pill py-2 px-3 d-inline-flex align-items-center gap-2" style={{ border: '1px solid rgba(42, 52, 57, 0.08)' }}>
-        <span className="fs-6">🔥</span>
+        <Flame size={18} />
         <span className="fw-bold small text-dark" style={{ letterSpacing: '-0.02em' }}>
           Study Streak: {streak} {streak === 1 ? 'session' : 'sessions'}
         </span>

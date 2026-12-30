@@ -1,0 +1,204 @@
+.planner {
+  --color-accent: #205744;
+  --color-success: #205744;
+  --text-primary: #212f29;
+  --text-secondary: #526059;
+  --panel-bg: #fffefa;
+  --panel-border: 1px solid #dedfd6;
+  --panel-shadow: none;
+  --btn-shadow: none;
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  min-height: 100vh;
+  background: #f7f6ef;
+  color: var(--text-primary);
+}
+.rail {
+  background: #183e33;
+  color: #f8f6ea;
+  padding: 42px 18px 24px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 6px;
+  font: bold 19px/1.1 Georgia, serif;
+  letter-spacing: -.5px;
+}
+.brand svg {flex: none; color: #e4cc88}
+.rail nav {margin-top: 54px; display: grid; gap: 6px}
+.study-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  color: #d2e2db;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+}
+.study-link:hover {background: #285143}
+.study-link[aria-pressed=true] {background: #e4edda; color: #173d31}
+.account {margin-top: auto; padding: 20px 8px 0; font-size: 12px; color: #c4d8cf; border-top: 1px solid #466459}
+.account .btn {color: inherit}
+.workspace {width: 100%; max-width: 1320px; margin: 0 auto; padding: 48px clamp(24px,4vw,72px); min-width: 0}
+.page-heading {display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; gap: 16px}
+.page-heading h1, .planner h4, .planner h3 {
+  font-family: Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+.page-heading h1 {font-size: clamp(36px,4vw,56px); margin: 0}
+.completion {display: grid; gap: 8px; font-size: 13px; font-weight: 600}
+.completion progress {width: 100%; height: 7px; accent-color: var(--color-accent); border-radius: 9px; overflow: hidden}
+progress::-webkit-progress-bar {background: #dfe4d9}
+progress::-webkit-progress-value {background: var(--color-accent)}
+.week-layout {display: grid; grid-template-columns: minmax(0,1fr) minmax(270px,31%); gap: 32px; align-items: start}
+.composer {grid-column: 2; grid-row: 1; background: #fffefa; border: var(--panel-border); border-radius: 14px; padding: 24px}
+.composer .glass-panel {border: 0 !important; padding: 0 !important; margin: 0 !important}
+.schedule {grid-column: 1; grid-row: 1; min-width: 0}
+.planner .glass-panel {backdrop-filter: none; border-radius: 14px}
+.planner .btn {text-transform: none; letter-spacing: normal; box-shadow: none !important; font-size: 14px}
+.planner .btn-primary-custom, .planner .btn-success {background: #205744 !important; color: white !important; border-color: #205744 !important; border-radius: 8px}
+.planner .btn-primary-custom:hover,.planner .btn-success:hover {background: #12392c !important}
+.planner .form-control {background: white !important; border-color: #d6d9cf !important; color: #24362d !important}
+.planner .form-control::placeholder {color: #707970 !important}
+.planner .alert-glow-today, .planner .alert-glow-overdue {border-radius: 6px; background: #fbefcf !important; border: 0 !important; border-left: 3px solid #bd8535 !important}
+.planner .alert-glow-overdue {background: #ffe7dd !important; border-color: #b64430 !important}
+.planner .text-warning {color: #835319 !important}
+.planner .alert-glow-today h5,.planner .alert-glow-overdue h5 {font-size: 15px}
+.week .row {display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); margin: 0; gap: 5px}
+.week .col {padding: 0; margin: 0; min-width: 0}
+.day {display: flex; width: 100%; flex-direction: column; align-items: center; justify-content: center; height: 84px; background: transparent; border: 1px solid transparent; border-radius: 9px}
+.day:hover,.day[aria-current=date] {background: #e4edda}
+.day[aria-current=date] {border-color: #82a88e}
+.day[aria-pressed=true] {background: var(--color-accent)}
+.day[aria-pressed=true] span {color: white !important}
+.day[aria-pressed=true] .status-dot {background: white !important}
+.task-entry {padding: 18px 0; border-top: 1px solid #dcded4; overflow-wrap: anywhere}
+.task-entry h5 {font-size: 17px}
+.task-entry .badge.bg-secondary {background: #e3e8df !important; color: #385748}
+.task-entry .badge-today {background: #f7e6bd !important; color: #744917 !important}
+.task-entry .btn {font-size: 13px; min-height: 36px}
+.task-entry .btn-outline-danger {border-color: transparent !important; color: #9e392c !important}
+.task-entry .btn-outline-danger:hover {background: #f7e3da !important}
+.planner .flashcard-container {width: 100%; background: transparent; padding: 0; border: 0}
+.planner .flashcard-front {background: repeating-linear-gradient(#fffdf6 0 31px,#e6e8dc 31px 32px) !important}
+.planner .flashcard-inner {transition: transform 420ms cubic-bezier(.22,.7,.22,1)}
+.clock-face {
+  margin: 30px auto;
+  width: min(100%,260px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side,#fffefa 93%,transparent 94%),conic-gradient(#205744 var(--remaining),#e3e8df 0);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.clock-face h1 {font-variant-numeric: tabular-nums; font-size: clamp(38px,5vw,64px)}
+.clock-face p {margin-bottom: 0}
+.planner button:focus-visible {outline: 3px solid #bd8535; outline-offset: 2px}
+@media(max-width:1100px) {
+  .planner {grid-template-columns: 1fr}
+  .rail {position: static; height: auto; padding: 16px 4%; display: grid; grid-template-columns: 1fr auto; gap: 14px}
+  .brand {padding: 0}
+  .rail nav {grid-column: 1/-1; display: flex; margin: 0; justify-content: space-between}
+  .account {grid-area: 1/2; border: 0; margin: auto 0; padding: 0}
+  .workspace {padding-top: 28px}
+}
+@media(max-width:820px) {
+  .planner {display: block}
+  .week-layout {display: flex; flex-direction: column; align-items: stretch}
+  .schedule {order: -1}
+  .study-link {flex-direction: column; gap: 6px; font-size: 12px; padding: 9px 4px; flex: 1; white-space: nowrap}
+  .brand {font-size: 19px}
+  .account {max-width: 104px; text-align: right; font-size: 11px}
+  .workspace {padding: 24px 16px 42px}
+  .page-heading {margin-bottom: 20px}
+  .completion {font-size: 11px}
+  .week.glass-panel {padding: 12px 8px !important}
+  .week .row {gap: 2px}
+  .day {height: 72px; padding: 0}
+  .week .small {font-size: 11px}
+  .workspace > .glass-panel {padding: 16px !important}
+  .workspace > .glass-panel > .d-flex {gap: 12px; flex-wrap: wrap}
+  .task-entry .btn {min-height: 42px}
+  .task-entry .d-flex.gap-2.align-self-end {align-self: start !important}
+}
+@media(max-width:420px) {
+  .study-link {font-size: 10px; padding-inline: 1px}
+  .rail nav {gap: 2px}
+  .rail {padding-inline: 10px}
+  .week .small {font-size: 10px}
+  .clock-face ~ .d-flex {flex-wrap: wrap}
+}
+@media(prefers-reduced-motion:reduce) {
+  .planner * {animation: none !important; transition: none !important}
+}
+.planner .docket-note-card {border-radius: 10px !important; box-shadow: none !important}
+.planner .docket-card-0 {background: #f2e4c7 !important}
+.planner .docket-card-1 {background: #f4dad0 !important}
+.planner .docket-card-2 {background: #dfe9d3 !important}
+.planner .docket-card-3 {background: #e8e1f0 !important}
+.planner .docket-card-4 {background: #f7efc4 !important}
+.planner .docket-card-5 {background: #d4e9e3 !important}
+.planner #note-textarea {background: #fffef8 !important; line-height: 1.8; font-size: 17px}
+.planner .demo-finish {font-size: 13px !important}
+
+/* Shared icon sizing and interaction feedback */
+.planner .lucide {stroke-width: 1.8; flex-shrink: 0; vertical-align: middle}
+.planner .btn .lucide {width: 16px; height: 16px; vertical-align: -3px}
+.planner .btn .lucide:first-child {margin-right: 3px}
+.planner .btn .lucide:last-child:not(:first-child) {margin-left: 3px}
+.planner .clock-face ~ .d-flex {flex-wrap: wrap}
+.planner .task-entry[data-complete=true] h5 {color: #66746c !important}
+.planner .progress-bar.bg-primary {background-color: var(--color-accent) !important}
+.planner .docket-btn-circle .lucide {color: var(--color-accent) !important}
+.planner .docket-btn-circle {opacity: 1 !important}
+@property --remaining {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 360deg;
+}
+@keyframes enter-study-view {
+  from {opacity: 0; transform: translateY(6px)}
+  to {opacity: 1; transform: translateY(0)}
+}
+@keyframes confirm-action {
+  from {transform: scale(.78)}
+  65% {transform: scale(1.08)}
+  to {transform: scale(1)}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .planner {--ease-out: cubic-bezier(.23,1,.32,1)}
+  .workspace, .question-panel, .docket-note-card, .flashcard-container,
+  .task-entry, .planner form {
+    animation: enter-study-view 220ms var(--ease-out);
+  }
+  .planner .study-link, .planner .day, .planner .btn, .planner .quiz-option {
+    transition: background-color 180ms var(--ease-out), color 150ms ease,
+      border-color 180ms ease, transform 150ms var(--ease-out);
+  }
+  .study-link[aria-pressed=true] svg, .day[aria-pressed=true] .fs-5,
+  .task-entry .lucide-undo-2, .docket-btn-circle .lucide-pin,
+  .planner .quiz-option.correct, .planner .lucide-trophy {
+    animation: confirm-action 240ms var(--ease-out);
+  }
+  .planner .btn:active, .study-link:active, .day:active {transform: scale(.97)}
+  .clock-face[data-running=true] {transition: --remaining 1s linear}
+  .completion progress::-webkit-progress-value {transition: width 260ms var(--ease-out)}
+  .planner .task-entry h5 {transition: color 180ms ease}
+}
+@media(max-width:520px) {
+  .planner .flashcard-container ~ .d-flex {flex-wrap: wrap; gap: 8px}
+  .planner .clock-face ~ .d-flex {gap: 8px !important}
+  .planner .clock-face ~ .d-flex .btn {padding-inline: 10px !important}
+}

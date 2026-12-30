@@ -30,13 +30,13 @@ function Alerts({ tasks }) {
       {overdueTasks.length > 0 && (
         <div className="glass-panel alert-glow-overdue p-3 mb-3 d-flex align-items-center justify-content-between">
           <div className="d-flex align-items-center gap-3">
-            <span className="fs-3">⚠️</span>
+
             <div>
-              <h5 className="text-danger mb-0 fw-bold">Overdue Attention Required</h5>
+              <h5 className="text-danger mb-0 fw-bold">Overdue</h5>
               <p className="text-secondary small mb-0">
-                You have {overdueTasks.length} {overdueTasks.length === 1 ? 'task' : 'tasks'} past the due date: {' '}
+
                 <span className="text-white fw-bold">
-                  {overdueTasks.map(t => `"${t.title}"`).join(', ')}
+                  {overdueTasks.map(t => t.title).join(', ')}
                 </span>
               </p>
             </div>
@@ -47,13 +47,13 @@ function Alerts({ tasks }) {
       {dueTodayTasks.length > 0 && (
         <div className="glass-panel alert-glow-today p-3 mb-3 d-flex align-items-center justify-content-between">
           <div className="d-flex align-items-center gap-3">
-            <span className="fs-3">⚡</span>
+
             <div>
-              <h5 className="text-warning mb-0 fw-bold">Due Today</h5>
+              <h5 className="text-warning mb-0 fw-bold">Due today</h5>
               <p className="text-secondary small mb-0">
-                You have {dueTodayTasks.length} {dueTodayTasks.length === 1 ? 'task' : 'tasks'} due today: {' '}
+
                 <span className="text-white fw-bold">
-                  {dueTodayTasks.map(t => `"${t.title}"`).join(', ')}
+                  {dueTodayTasks.map(t => t.title).join(', ')}
                 </span>
               </p>
             </div>

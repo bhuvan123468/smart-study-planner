@@ -1,3 +1,4 @@
+import { Layers, Trash2 } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
 import axios from '../api';
 import FlashcardPlayer from './FlashcardPlayer';
@@ -17,7 +18,7 @@ function FlashcardList({ getAuthConfig }) {
     try {
       const response = await axios.get('/flashcards', getAuthConfig());
       setFlashcards(response.data);
-      
+
       // Extract unique subjects
       const uniqueSubjects = ['All', ...new Set(response.data.map(card => card.subject))];
       setSubjects(uniqueSubjects);
@@ -39,18 +40,18 @@ function FlashcardList({ getAuthConfig }) {
   };
 
   // Filter cards by subject
-  const filteredCards = selectedSubject === 'All' 
-    ? flashcards 
+  const filteredCards = selectedSubject === 'All'
+    ? flashcards
     : flashcards.filter(card => card.subject === selectedSubject);
 
   if (practiceMode) {
     return (
-      <FlashcardPlayer 
-        flashcards={filteredCards} 
+      <FlashcardPlayer
+        flashcards={filteredCards}
         onFinish={() => {
           setPracticeMode(false);
           fetchFlashcards();
-        }} 
+        }}
       />
     );
   }
@@ -73,10 +74,10 @@ function FlashcardList({ getAuthConfig }) {
       <div className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4 p-3 rounded bg-dark bg-opacity-25 border border-secondary border-opacity-10">
         <div className="d-flex align-items-center gap-2">
           <label className="text-secondary small fw-bold text-nowrap m-0">Filter by Subject:</label>
-          <select 
-            className="form-select form-select-sm" 
+          <select
+            className="form-select form-select-sm"
             style={{ width: '180px' }}
-            value={selectedSubject} 
+            value={selectedSubject}
             onChange={(e) => setSelectedSubject(e.target.value)}
           >
             {subjects.map((sub, i) => (
@@ -85,12 +86,12 @@ function FlashcardList({ getAuthConfig }) {
           </select>
         </div>
 
-        <button 
+        <button
           className="btn btn-primary-custom btn-sm px-4"
           onClick={() => setPracticeMode(true)}
           disabled={filteredCards.length === 0}
         >
-          🗂️ Practice {filteredCards.length} Cards
+          <Layers /> Practice {filteredCards.length} cards
         </button>
       </div>
 
@@ -102,15 +103,15 @@ function FlashcardList({ getAuthConfig }) {
               <div>
                 <div className="d-flex justify-content-between align-items-start mb-2">
                   <span className="badge bg-secondary">{card.subject}</span>
-                  <button 
-                    className="btn btn-sm text-danger p-0" 
+                  <button
+                    className="btn btn-sm text-danger p-0"
                     onClick={() => deleteCard(card._id)}
                     title="Delete card"
                   >
-                    🗑 Delete
+                    <Trash2 /> Delete
                   </button>
                 </div>
-                
+
                 <div className="mt-2">
                   <div className="mb-2">
                     <span className="text-secondary small d-block">Front:</span>

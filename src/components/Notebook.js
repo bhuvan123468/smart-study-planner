@@ -1,3 +1,4 @@
+import { Pin, Pencil, Plus, NotebookPen, ArrowLeft, Trash2 } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
 import axios from '../api';
 
@@ -287,7 +288,7 @@ function Notebook({ getAuthConfig }) {
               onClick={handleCreateNote}
               title="Add Note"
             >
-              +
+              <Plus aria-label="Add note" />
             </button>
           </div>
 
@@ -303,7 +304,7 @@ function Notebook({ getAuthConfig }) {
                     className="btn btn-primary-custom d-md-none btn-sm px-3 rounded-pill"
                     onClick={handleCreateNote}
                   >
-                    + Add Note
+                    <Plus /> Add Note
                   </button>
                 </div>
                 <div style={{ maxWidth: '350px', width: '100%' }}>
@@ -324,7 +325,7 @@ function Notebook({ getAuthConfig }) {
                 {filteredNotes.length === 0 ? (
                   <div className="col-12 text-center text-secondary py-5">
                     <div className="dashed-card p-5 max-w-sm mx-auto" style={{ maxWidth: '400px' }}>
-                      <span className="display-4 opacity-50 mb-3 d-block">📓</span>
+                      <span className="display-4 opacity-50 mb-3 d-block"><NotebookPen size={40} /></span>
                       <h4 className="text-dark fw-bold mb-2">No Notes Found</h4>
                       <p className="text-secondary small mb-4">
                         Add a new note to start building your knowledge base.
@@ -363,9 +364,7 @@ function Notebook({ getAuthConfig }) {
                               opacity: note.isPinned ? 1 : 0.6 
                             }}
                           >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill={note.isPinned ? "#FACC15" : "none"} stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-                              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                            </svg>
+                            <Pin size={16} key={String(note.isPinned)} fill={note.isPinned ? "currentColor" : "none"} />
                           </button>
                         </div>
 
@@ -393,10 +392,7 @@ function Notebook({ getAuthConfig }) {
                             }}
                             title="Edit Note"
                           >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-                              <path d="M12 20h9"></path>
-                              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-                            </svg>
+                            <Pencil size={16} />
                           </button>
                         </div>
                       </div>
@@ -423,7 +419,7 @@ function Notebook({ getAuthConfig }) {
                     onClick={handleBackToNotes}
                     style={{ fontSize: '0.75rem', letterSpacing: '0.05em' }}
                   >
-                    ← Back to Notes
+                    <ArrowLeft /> Back to notes
                   </button>
                 </div>
 
@@ -464,7 +460,7 @@ function Notebook({ getAuthConfig }) {
                     onClick={handleTogglePin}
                     style={{ fontSize: '0.75rem', fontWeight: 700 }}
                   >
-                    {selectedNote.isPinned ? '★ PINNED' : '☆ PIN'}
+                    <Pin fill={selectedNote.isPinned ? "currentColor" : "none"} /> {selectedNote.isPinned ? "Pinned" : "Pin"}
                   </button>
                   
                   {/* Copy */}
@@ -520,7 +516,7 @@ function Notebook({ getAuthConfig }) {
                     onClick={handleDeleteNote}
                     style={{ fontSize: '0.75rem', fontWeight: 700 }}
                   >
-                    DELETE
+                    <Trash2 /> Delete
                   </button>
                 </div>
               </div>

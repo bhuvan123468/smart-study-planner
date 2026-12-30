@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react';
 import React, { useState } from 'react';
 import axios from '../api';
 
@@ -79,7 +80,7 @@ function FlashcardCreator({ getAuthConfig, onCardCreated }) {
           className="btn btn-primary-custom px-5 mt-3"
           disabled={loading}
         >
-          {loading ? 'Creating...' : '✓ Save Flashcard'}
+          {loading ? 'Creating...' : <><Check /> Save flashcard</>}
         </button>
       </form>
     </div>

@@ -1,3 +1,4 @@
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import React, { useState } from 'react';
 
 function FlashcardPlayer({ flashcards, onFinish }) {
@@ -37,25 +38,25 @@ function FlashcardPlayer({ flashcards, onFinish }) {
       </div>
 
       {/* 3D Flashcard */}
-      <div className="flashcard-container mb-4" onClick={handleCardClick}>
+      <button className="flashcard-container mb-4" onClick={handleCardClick} aria-label="Flip card">
         <div className={`flashcard-inner ${isFlipped ? 'flipped' : ''}`}>
           
           {/* FRONT (Question) */}
           <div className="flashcard-front">
             <span className="text-secondary small text-uppercase fw-bold mb-3 tracking-wider">Front (Question)</span>
             <h4 className="text-white m-0" style={{ lineHeight: '1.4' }}>{currentCard.front}</h4>
-            <span className="text-secondary small mt-auto opacity-75">Click to flip 🔄</span>
+            <span className="text-secondary small mt-auto opacity-75">Flip card</span>
           </div>
 
           {/* BACK (Answer) */}
           <div className="flashcard-back">
             <span className="text-secondary small text-uppercase fw-bold mb-3 tracking-wider" style={{ color: '#c084fc' }}>Back (Answer)</span>
             <h4 className="text-white m-0" style={{ lineHeight: '1.4' }}>{currentCard.back}</h4>
-            <span className="text-secondary small mt-auto opacity-75">Click to flip 🔄</span>
+            <span className="text-secondary small mt-auto opacity-75">Flip card</span>
           </div>
 
         </div>
-      </div>
+      </button>
 
       {/* Navigation Buttons */}
       <div className="d-flex justify-content-between align-items-center mt-4 px-2">
@@ -64,7 +65,7 @@ function FlashcardPlayer({ flashcards, onFinish }) {
           onClick={handlePrev}
           disabled={currentIdx === 0}
         >
-          ⏮ Previous
+          <ChevronLeft /> Previous
         </button>
 
         <button 
@@ -79,7 +80,7 @@ function FlashcardPlayer({ flashcards, onFinish }) {
           onClick={handleNext}
           disabled={currentIdx === flashcards.length - 1}
         >
-          Next ⏭
+          Next <ChevronRight />
         </button>
       </div>
     </div>

@@ -5,7 +5,7 @@ function TaskList({ tasks, onToggle, onDelete }) {
   if (!tasks || tasks.length === 0) {
     return (
       <div className="text-center text-muted mt-4">
-        <p>Your planner is empty. Add a study task above to get started!</p>
+        <p>No tasks to show.</p>
       </div>
     );
   }
